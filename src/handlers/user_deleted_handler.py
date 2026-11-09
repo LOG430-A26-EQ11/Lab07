@@ -29,10 +29,23 @@ class UserDeletedHandler(EventHandler):
         name = event_data.get('name')
         email = event_data.get('email')
         datetime = event_data.get('datetime')
+        user_type_id = event_data.get('user_type_id')
+
+        match user_type_id:
+            case 1:
+                type = "client"     
+            case 2:
+                type = "employee"
+            case 3:
+                type = "manager"
+            case _:
+                type = "client"
+
+        template = f"goodbye_{type}_template.html"
 
         current_file = Path(__file__)
         project_root = current_file.parent.parent   
-        with open(project_root / "templates" / "goodbye_client_template.html", 'r') as file:
+        with open(project_root / "templates" / template, 'r') as file:
             html_content = file.read()
             html_content = html_content.replace("{{user_id}}", str(user_id))
             html_content = html_content.replace("{{name}}", name)

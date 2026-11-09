@@ -38,6 +38,8 @@ class UserCreatedHandler(EventHandler):
                 type = "employee"
             case 3:
                 type = "manager"
+            case _:
+                type = "client"
 
         template = f"welcome_{type}_template.html"
 
