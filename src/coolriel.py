@@ -24,6 +24,7 @@ def main():
         bootstrap_servers=config.KAFKA_HOST,
         topic=config.KAFKA_TOPIC,
         registry=registry,
+        output_dir=config.OUTPUT_DIR,
     )
     logger.info("Démarrage du consommateur d'historique des événements utilisateur...")
     consumer_service_history.start()

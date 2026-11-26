@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+DELETE,/users/[id],CatchResponseError('MySQL : trop de connexions'),94,2026-11-26T19:06:42Z,2026-11-26T19:06:52Z
+POST,/users,CatchResponseError('MySQL : trop de connexions'),181,2026-11-26T19:06:42Z,2026-11-26T19:06:53Z
