@@ -5,7 +5,7 @@ Auteurs : Gabriel C. Ullmann, Fabio Petrillo, 2025
 """
 
 import json
-import os
+from pathlib import Path
 from logger import Logger
 from typing import Optional
 from kafka import KafkaConsumer
@@ -19,13 +19,15 @@ class UserEventHistoryConsumer:
         bootstrap_servers: str,
         topic: str,
         group_id: str,
-        registry: HandlerRegistry
+        registry: HandlerRegistry,
+        output_dir: str = "output",
     ):
         # TODO: définir les paramètres corrects
         self.bootstrap_servers = bootstrap_servers
         self.topic = topic
         self.group_id = group_id
         self.registry = registry
+        self.output_dir = Path(output_dir)
         self.auto_offset_reset = "earliest"
         self.consumer_timeout_ms = 5000
         self.consumer: Optional[KafkaConsumer] = None
@@ -36,8 +38,6 @@ class UserEventHistoryConsumer:
         self.logger.info(f"Démarrer un consommateur : {self.group_id}")
         events = []
         try:
-            # TODO: implémentation basée sur UserEventConsumer
-            # TODO: enregistrez les événements dans un fichier JSON
             self.consumer =  KafkaConsumer(
                 self.topic,
                 bootstrap_servers=self.bootstrap_servers,
@@ -49,12 +49,9 @@ class UserEventHistoryConsumer:
             )
             for message in self.consumer:
                 events.append(message.value)
-                self.logger.info(f"Événement reçu : {message.value}")
-
-            os.makedirs("output", exist_ok=True)
-            filename = f"output/user_events_history_{self.group_id}.json"
-            with open(filename, "w", encoding="utf-8") as f:
-                f.write(json.dumps(events, ensure_ascii=False, indent=2))
+            self.output_dir.mkdir(parents=True, exist_ok=True)
+            filename = self.output_dir / f"user_events_history_{self.group_id}.json"
+            filename.write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding="utf-8")
             
             self.logger.info(f"{len(events)} événements historiques enregistrés dans {filename}")
         
