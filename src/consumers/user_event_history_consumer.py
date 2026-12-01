@@ -51,9 +51,7 @@ class UserEventHistoryConsumer:
                 events.append(message.value)
             self.output_dir.mkdir(parents=True, exist_ok=True)
             filename = self.output_dir / f"user_events_history_{self.group_id}.json"
-            temporary = filename.with_suffix(".tmp")
-            temporary.write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding="utf-8")
-            temporary.replace(filename)
+            filename.write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding="utf-8")
             
             self.logger.info(f"{len(events)} événements historiques enregistrés dans {filename}")
         
